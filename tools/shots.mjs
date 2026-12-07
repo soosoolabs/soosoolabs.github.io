@@ -35,6 +35,7 @@ await new Promise((r) => server.listen(0, "127.0.0.1", r));
 const base = `http://127.0.0.1:${server.address().port}`;
 
 const browser = await chromium.launch({ headless: true, args: ["--no-sandbox"] });
+const widthFail = []; // 폰·PC 폭 넘침(IL-067)
 const ext = []; // 외부 호스트 요청 — 0 이어야 한다(절대규칙 2 · 눈이 아니라 네트워크로 잰다)
 try {
   for (const p of paths) {
@@ -50,6 +51,25 @@ try {
       await page.waitForLoadState("networkidle").catch(() => {}); await page.waitForTimeout(400);
       // fullPage 캡처는 sticky 헤더를 엉뚱한 자리에 그린다(Playwright 특성) — 찍을 때만 고정 해제(사이트 코드는 그대로)
       await page.evaluate(() => { const h = document.querySelector("header.top"); if (h) h.style.position = "static"; const st = document.createElement("style"); st.id = "rv-off"; st.textContent = ".rv{animation:none!important;opacity:1!important;transform:none!important}"; document.head.appendChild(st); });
+      // 폭 검사(IL-067 · 2026-12-08) — ①문서가 화면보다 넓나(clientWidth 와 비교 · 폰 모드 innerWidth 는 내용 따라 늘어 못 잡는다)
+      // ②화면 밖으로 나간 요소 중 「가로 스크롤·잘림 상자 안에 갇힌 것」(의도한 가로 무대·흐르는 글자 띠)을 뺀 나머지
+      const wide = await page.evaluate(() => {
+        const W = document.documentElement.clientWidth, out = [];
+        if (document.documentElement.scrollWidth > W) out.push(`문서 폭 ${document.documentElement.scrollWidth} > 화면 ${W}`);
+        for (const e of document.querySelectorAll("body *")) {
+          const r = e.getBoundingClientRect();
+          if (!r.width || r.right <= W + 1 || getComputedStyle(e).position === "fixed") continue;
+          let boxed = false;
+          for (let a = e.parentElement; a && a !== document.body; a = a.parentElement) {
+            const ox = getComputedStyle(a).overflowX;
+            if (ox !== "visible" && a.getBoundingClientRect().right <= W + 1) { boxed = true; break; }
+          }
+          if (!boxed) out.push(`${e.tagName.toLowerCase()}${e.className && typeof e.className === "string" ? "." + e.className.trim().split(/\s+/).join(".") : ""} 오른쪽 ${Math.round(r.right)}`);
+          if (out.length >= 4) break;
+        }
+        return out;
+      });
+      if (wide.length) { widthFail.push(`${p} @${label}: ${wide.join(" · ")}`); }
       const file = join(OUT, `${p.replace(/\//g, "_").replace(/^_|_$/g, "") || "home"}-${label}.png`);
       await page.screenshot({ path: file, fullPage: true });
       console.log(`📸 ${p} @${label} → doc/shots/${file.split("/").pop()}`);
@@ -57,5 +77,8 @@ try {
     }
   }
 } finally { await browser.close(); server.close(); }
+if (widthFail.length) { console.log(`❌ 가로 넘침 ${widthFail.length}건:`); widthFail.forEach((w) => console.log("   - " + w)); }
+else console.log("✅ 가로 넘침 0건(375·1280 · 가로 스크롤 상자 안은 뺌)");
 if (ext.length) { console.log(`❌ 외부 호스트 요청 ${ext.length}건:`); ext.forEach((u) => console.log("   - " + u)); process.exit(1); }
 console.log("✅ 외부 호스트 요청 0건(네트워크 탭 기준)");
+if (widthFail.length) process.exit(1);
