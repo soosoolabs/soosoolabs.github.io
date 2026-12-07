@@ -44,6 +44,7 @@ npm run deploy:check   # 배포된 사이트에 박힌 해시 = HEAD 인가 · �
 npm run fonts          # 페이지 글자만 담은 폰트 서브셋 생성(원본 = 채크 저장소 · OFL) — ⚠️문구를 고치면 다시 돌린다(check G 가 잡는다)
 node tools/scenes.mjs [폭] [dpr] [접두]  # 채크 소개 릴레이를 장면(t 0~6)마다 뷰포트 한 장씩 → doc/shots/scenes/ (sticky 무대라 fullPage 로는 못 본다)
 node tools/shots.mjs   # 375/1280 전체 스크린샷 → doc/shots/ + 네트워크 탭 외부 호스트 0건 확인(표준골격 ⑥)
+python3 tools/visits.py [일수]  # 주소별 요청 수(Cloudflare 서버 숫자 · 로봇 포함 · 무료 요금제라 ?from= 은 못 읽음 → from 별 숫자는 채크 웹이 셈 · ML-024 m1)
 python3 tools/img.py   # 사장님이 AI 로 뽑은 이미지를 포토샵처럼: dark(화면이 검은가) · screen(실제 앱 캡처를 폰 화면에 투시 합성) · ★paper(사진 속 종이에 실물 답안지를 원근 합성 — 손·폰은 남기고 그림자·빛 유지 · 9/20 H1 실측) · fit · crop · adjust · tile · webp · rmbg(로컬 배경 제거)
 ```
 - 배포 뒤 **반드시** `deploy:check` — 「업로드 성공」과 「최신 코드가 나간다」는 다르다. ⚠️ 4번째 줄 = 브라우저 응답의 외부 스크립트 — Cloudflare 방문 통계(Web Analytics) 자동 삽입이 켜져 있어 ⚠️(CSP 가 막아 전송 0 · 10/30 실측 · 대시보드에서 끄면 ✅).
