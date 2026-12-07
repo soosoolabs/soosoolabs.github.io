@@ -49,6 +49,13 @@ for (const f of walk(DIST)) {
   writeFileSync(f, html.replace(/(<meta charset[^>]*>)/i, `$1\n<meta name="build" content="${build.sha} ${build.date}">`));
   stamped++;
 }
+// ⑤-a0 사이트 아이콘(ML-035 · 2026-12-08) — 파일은 deploy/ 에서 루트로 · 링크는 소스가 아니라 빌드가 모든 HTML 에 넣는다(디자인 교체에도 살아남게)
+const ICON_LINKS = `<link rel="icon" href="/favicon.ico" sizes="48x48">\n<link rel="icon" href="/favicon.svg" type="image/svg+xml">\n<link rel="apple-touch-icon" href="/apple-touch-icon.png">`;
+for (const f of walk(DIST)) {
+  const html = readFileSync(f, "utf8");
+  if (/rel="(?:shortcut )?icon"/i.test(html)) continue;
+  writeFileSync(f, html.replace(/(<meta name="build"[^>]*>)/i, `$1\n${ICON_LINKS}`));
+}
 // ⑤-b 검색엔진 소유 확인 메타를 홈 머리에(site.json search.verification · 디자인 교체에도 살아남게 소스가 아니라 빌드가 넣는다)
 const verif = Object.entries(site.search?.verification || {});
 if (verif.length) {

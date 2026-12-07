@@ -87,7 +87,10 @@
       "assets"
     ],
     "deploy_files": [
-      "_headers"
+      "_headers",
+      "favicon.ico",
+      "favicon.svg",
+      "apple-touch-icon.png"
     ]
   },
   "urls": {
