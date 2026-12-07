@@ -1,22 +1,22 @@
 {
-  "chars": 395,
-  "hash": "561f4f9d0729f888",
+  "chars": 405,
+  "hash": "6f168c052e47806b",
   "made": [
     {
       "name": "Pretendard-sub.woff2",
-      "bytes": 90888,
+      "bytes": 93056,
       "source": "/mnt/d/App/chaeck/public/fonts/PretendardVariable.woff2"
     },
     {
       "name": "Paperlogy-8-sub.woff2",
-      "bytes": 21164,
+      "bytes": 21744,
       "source": "/mnt/d/App/chaeck/public/fonts/Paperlogy-8ExtraBold.woff2"
     },
     {
       "name": "Paperlogy-7-sub.woff2",
-      "bytes": 21600,
+      "bytes": 22108,
       "source": "/mnt/d/App/chaeck/public/fonts/Paperlogy-7Bold.woff2"
     }
   ],
-  "at": "2026-12-07T17:13:50.908Z"
+  "at": "2026-12-07T17:16:18.149Z"
 }

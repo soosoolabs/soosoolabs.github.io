@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>채크 — 학원 시험지 자동채점</title>
 <meta property="og:title" content="채크 — 학원 시험지 자동채점">
-<meta property="og:description" content="채크(Chaeck)는 학원 시험 자동채점 앱이에요. 올린 시험지 파일을 전용 양식으로 바꿔 인쇄하면, 학생이 펜으로 마킹한 답을 읽어 유형별 결과까지 보여 줘요.">
+<meta property="og:description" content="채크(Chaeck)는 학원 시험지 자동채점 서비스예요. 선생님은 PC 웹에서 시험지 파일을 올려 채크 시험지로 바꾼 뒤 인쇄하고, 학생과 학부모는 폰으로 결과를 봐요.">
 <meta property="og:url" content="https://soosoo.kr/chaeck/">
 <link rel="canonical" href="https://soosoo.kr/chaeck/">
-<meta name="description" content="채크(Chaeck)는 학원 시험 자동채점 앱이에요. 올린 시험지 파일을 전용 양식으로 바꿔 인쇄하면, 학생이 펜으로 마킹한 답을 읽어 유형별 결과까지 보여 줘요.">
+<meta name="description" content="채크(Chaeck)는 학원 시험지 자동채점 서비스예요. 선생님은 PC 웹에서 시험지 파일을 올려 채크 시험지로 바꾼 뒤 인쇄하고, 학생과 학부모는 폰으로 결과를 봐요.">
 <meta name="theme-color" content="#F1ECE0">
 <link rel="preload" href="/assets/fonts/Paperlogy-8-sub.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/Pretendard-sub.woff2" as="font" type="font/woff2" crossorigin>
@@ -273,6 +273,8 @@ a{color:inherit}
 .vows .ic svg{width:40px;height:40px;stroke:var(--mint);stroke-width:1.5}
 .vows p{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(26px,2.6vw,38px);line-height:1.28;letter-spacing:-.03em;word-break:keep-all}
 .vows em{font-style:normal;color:var(--mint)}
+.vow-t{margin:0 0 56px;font-size:15px;font-weight:700;letter-spacing:.08em;color:var(--mint)}
+.vows p.d{margin-top:14px;font-family:inherit;font-weight:400;font-size:16px;line-height:1.7;letter-spacing:0;color:rgba(255,255,255,.72);word-break:keep-all}
 @media (prefers-reduced-motion: no-preference){@supports (animation-timeline: view()){
   .vows li{animation:rise linear both;animation-timeline:view();animation-range:entry 15% cover 38%}
   .vows li:nth-child(2){animation-range:entry 25% cover 46%}
@@ -412,6 +414,8 @@ a{color:inherit}
   .vows .ic{width:56px;height:56px;border-radius:16px}
   .vows .ic svg{width:30px;height:30px}
   .vows p{font-size:22px}
+.vows p.d{font-size:14.5px;margin-top:8px}
+.vow-t{margin-bottom:28px}
   .ic{flex:none}
   .go{grid-template-columns:minmax(0,1fr);padding:44px 24px;margin-top:64px}
   .go h2{font-size:34px}
@@ -530,10 +534,11 @@ a{color:inherit}
       <p class="m1"><span>정답이 실리지 않아요</span><i>·</i><span>저장하지 않아요</span><i>·</i><span>비교하지 않아요</span><i>·</i><span>정답이 실리지 않아요</span><i>·</i><span>저장하지 않아요</span><i>·</i><span>비교하지 않아요</span><i>·</i><span>정답이 실리지 않아요</span><i>·</i><span>저장하지 않아요</span><i>·</i><span>비교하지 않아요</span><i>·</i></p>
       <p class="m2"><span>정답이 실리지 않아요</span><i>·</i><span>저장하지 않아요</span><i>·</i><span>비교하지 않아요</span><i>·</i><span>정답이 실리지 않아요</span><i>·</i><span>저장하지 않아요</span><i>·</i><span>비교하지 않아요</span><i>·</i><span>정답이 실리지 않아요</span><i>·</i><span>저장하지 않아요</span><i>·</i><span>비교하지 않아요</span><i>·</i></p>
     </div>
+    <h2 class="vow-t">채크가 하지 않는 것</h2>
     <ol class="vows">
-      <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><rect x="9.5" y="12" width="6" height="5" rx="1"/><path d="M10.8 12v-1.4a1.7 1.7 0 0 1 3.4 0V12"/></svg></span><p>학생에게 나가는 시험지엔 <em>정답이 실리지 않아요.</em></p></li>
-      <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12.5l5 5M15 12.5l-5 5"/></svg></span><p>시험지를 만들려고 올린 워드·한글 파일은 <em>저장하지 않아요.</em></p></li>
-      <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M5.5 20c.8-3.6 3.4-5.6 6.5-5.6s5.7 2 6.5 5.6"/></svg></span><p>다른 아이와 <em>비교하지 않아요.</em></p></li>
+      <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><rect x="9.5" y="12" width="6" height="5" rx="1"/><path d="M10.8 12v-1.4a1.7 1.7 0 0 1 3.4 0V12"/></svg></span><div class="tx"><p>학생에게 나가는 시험지엔 <em>정답이 실리지 않아요.</em></p><p class="d">정답·해설이 적힌 파일을 올려도 괜찮아요. 인쇄되는 시험지에선 빠져요.</p></div></li>
+      <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4"/><path d="M10 12.5l5 5M15 12.5l-5 5"/></svg></span><div class="tx"><p>시험지를 만들려고 올린 워드·한글 파일은 <em>저장하지 않아요.</em></p><p class="d">공들여 만든 파일, 시험지로 바꾸는 데에만 쓰고 끝나면 남기지 않아요.</p></div></li>
+      <li><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M5.5 20c.8-3.6 3.4-5.6 6.5-5.6s5.7 2 6.5 5.6"/></svg></span><div class="tx"><p>다른 아이와 <em>비교하지 않아요.</em></p><p class="d">점수는 학생·학부모·담당 선생님만 봐요. 학생·학부모 앱에는 그 학생의 기록만 떠요.</p></div></li>
     </ol>
   </section>
 
@@ -541,7 +546,7 @@ a{color:inherit}
     <div class="dots" aria-hidden="true"></div>
     <div>
       <h2 class="disp">쓰던 문제 그대로,<br>채점만 넘기세요.</h2>
-      <p class="sub">시험지 올리기는 PC 웹에서 · 만 14세 이상 · 학생·학부모는 앱을 깔고 선생님께 받은 코드로</p>
+      <p class="sub">시험지 파일을 PC 웹에 올리면 채크 시험지로 바뀌어요 · 학생은 선생님께, 학부모는 자녀에게 받은 코드를 넣어 시작해요 · 만 14세부터 가입할 수 있어요</p>
     </div>
     <div class="go-r">
       <div class="ctas">
@@ -563,7 +568,7 @@ a{color:inherit}
         <a href="mailto:soosoo.labs@gmail.com">문의 soosoo.labs@gmail.com</a>
       </nav>
     </div>
-    <p class="ai-note">배경 사진은 AI 로 만든 연출 장면이며, 화면은 채크 실제 녹화입니다.</p>
+    <p class="ai-note">배경 사진은 AI로 만든 연출 장면이며, 화면은 채크의 실제 화면입니다. 이름과 점수는 예시입니다.</p>
     <dl class="biz">
       <div><dt>상호</dt><dd>수수</dd></div>
       <div><dt>대표자</dt><dd>이상훈</dd></div>
