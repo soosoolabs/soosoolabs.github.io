@@ -68,4 +68,31 @@ for (const [from, to] of Object.entries(site.urls.redirects)) {
     else { say("❌", `${u} — 외부 스크립트 ${[...new Set(ext)].join(",")} 가 실행될 수 있다(CSP 가 안 막음)`); exit = 1; }
   }
 }
+// 5) 검색 로봇 방화벽 차단(IL-050 Q2 · 2026-12-08) — robots.txt(3번)는 열려 있어도 Cloudflare 방화벽이 403 으로 막을 수 있다
+//    (10/4~10/30 Googlebot 403 사고). 최근 7일 방화벽 이벤트 중 **검색 회사 소속망**(Google 15169 · Microsoft 8075 · NAVER Cloud 23576)
+//    + 검색 로봇 이름인 것만 ❌. 이름만 사칭한 요청은 소속망이 달라 빠진다.
+//    ⚠️ 한계: 배포할 때만 돈다(Cloudflare 설정 변경은 배포와 무관) · 보안 이벤트에 안 남는 차단(10/4~12 AI 봇 제어 건)은 못 본다
+//    · 실시간 확정은 Search Console 「실제 URL 테스트」 · 열쇠 = 로컬 wrangler 로그인(저장소에 없음 · 없으면 ⬜)
+{
+  const SEARCH = /Googlebot|Google-InspectionTool|AdsBot-Google|bingbot|Yeti/i;
+  try {
+    const cfg = readFileSync(join(process.env.HOME || "", ".config/.wrangler/config/default.toml"), "utf8");
+    const tok = (cfg.match(/oauth_token\s*=\s*"([^"]+)"/) || [])[1];
+    if (!tok) throw new Error("wrangler 로그인 토큰 없음");
+    const api = async (path, body) => (await fetch("https://api.cloudflare.com/client/v4/" + path, { method: body ? "POST" : "GET", headers: { authorization: `Bearer ${tok}`, "content-type": "application/json" }, body, signal: AbortSignal.timeout(20000) })).json();
+    const zone = (await api(`zones?name=${site.domain}`)).result?.[0]?.id;
+    if (!zone) throw new Error("zone 조회 실패");
+    const end = new Date(), start = new Date(end - 7 * 864e5);
+    // 무료 요금제: 묶음(…Groups) 조회는 authz 거절 → 낱개 목록(limit 1000)으로 센다(12/08 실측)
+    const q = `query($z:String!,$s:Time!,$e:Time!){viewer{zones(filter:{zoneTag:$z}){firewallEventsAdaptive(limit:1000,filter:{datetime_geq:$s,datetime_lt:$e,clientAsn_in:["15169","8075","23576"]},orderBy:[datetime_DESC]){datetime action userAgent clientRequestPath}}}}`;
+    const r = await api("graphql", JSON.stringify({ query: q, variables: { z: zone, s: start.toISOString(), e: end.toISOString() } }));
+    if (r.errors?.length || !r.data) throw new Error(r.errors?.[0]?.message?.slice(0, 80) || "조회 실패");
+    const ev = r.data.viewer.zones[0].firewallEventsAdaptive.filter((e) => /block|challenge/i.test(e.action));
+    const bad = ev.filter((e) => SEARCH.test(e.userAgent || ""));
+    const other = ev.length - bad.length;
+    const note = other ? ` · 같은 망의 다른 차단 ${other}건(GoogleOther·스캐너 등 — 검색 로봇 아님)` : "";
+    if (!bad.length) say("✅", `방화벽 — 최근 7일 검색 로봇(구글·빙·네이버 소속망) 차단 0건${note}`);
+    else { say("❌", `방화벽 — 최근 7일 검색 로봇 차단 ${bad.length}건 (예: ${bad[0].datetime} ${bad[0].userAgent.match(SEARCH)[0]} ${bad[0].clientRequestPath})${note} — Cloudflare 보안 이벤트에서 규칙 확인`); exit = 1; }
+  } catch (e) { say("⬜", `방화벽 — 검색 로봇 차단 확인 못 함 (${e.message})`); exit = exit || 2; }
+}
 process.exit(exit);
