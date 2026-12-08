@@ -71,6 +71,9 @@ try {
       });
       if (wide.length) { widthFail.push(`${p} @${label}: ${wide.join(" · ")}`); }
       const file = join(OUT, `${p.replace(/\//g, "_").replace(/^_|_$/g, "") || "home"}-${label}.png`);
+      // scroll-linked fades (animation-timeline: view()) sit at opacity 0 while off-screen; a fullPage capture is taken at scroll 0,
+      // so blocks below the fold came out blank (12/08 home card). Capture in reduced-motion = every block in its end state.
+      await page.emulateMedia({ reducedMotion: "reduce" }); await page.waitForTimeout(300);
       await page.screenshot({ path: file, fullPage: true });
       console.log(`📸 ${p} @${label} → doc/shots/${file.split("/").pop()}`);
       await ctx.close();

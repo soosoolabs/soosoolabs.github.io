@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light only">
 <title>수수 SooSoo</title>
 <meta name="description" content="수수(SooSoo)는 학원 시험지 자동채점 서비스 채크(Chaeck)를 만듭니다. 이용약관·개인정보처리방침과 사업자 정보를 확인할 수 있습니다.">
 <meta property="og:title" content="수수 SooSoo">
@@ -11,81 +12,196 @@
 <link rel="canonical" href="https://soosoo.kr/">
 <link rel="preload" href="/assets/fonts/Paperlogy-8-sub.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/fonts/Pretendard-sub.woff2" as="font" type="font/woff2" crossorigin>
-<!-- 수수 회사 홈 · 임시판(2026-10-31) — 사장님 「홈페이지가 2개니까 … 채크쪽으로 옮기고 수수홈페이지를 다시 만들자」.
-     채크 홍보 랜딩은 /chaeck/ 로 옮김. 이 판은 확정된 사실·문장만(새 문구 0 · 스크립트 0) — 정식판 = 마케팅 연구소 문구 + 클로드 디자인 시안 -->
+<!-- 수수 회사 홈 정식판 (2026-12-08 · 사장님 「올려」) — 시안 원본 doc/시안/수수홈_v2/page.html
+     문구 = ML-021 h1·h1 보조·h2 글자 그대로(채크 컨펌 ML-020) · 그 밖 글자는 임시판(10/31) 그대로 · 스크립트 0 · 외부 요청 0
+     화려함은 두 곳에만(IL-082): ①첫 화면 「반복」 글자 띠 ②채크 실제 화면 카드 · 움직임은 prefers-reduced-motion: no-preference 안에서만 -->
 <style>
 @font-face{font-family:'Pretendard';font-weight:100 900;font-display:swap;src:url('/assets/fonts/Pretendard-sub.woff2') format('woff2')}
 @font-face{font-family:'Paperlogy';font-weight:800;font-display:swap;src:url('/assets/fonts/Paperlogy-8-sub.woff2') format('woff2')}
-:root{--paper:#F6F3EC;--card:#FFFFFF;--ink:#1B1A16;--ink-2:#5C5950;--ink-3:#8A867C;--line:rgba(27,26,22,.10);--g7:#0E6B50;--g1:#DEF3EB;
+:root{color-scheme:light only;
+  --ink:#121110;--ink-2:#2A2824;--paper:#F5F2EA;--card:#FFFFFF;--t1:#1B1A16;--t2:#5C5950;--t3:#8A867C;--line:rgba(27,26,22,.10);
+  --dline:rgba(255,255,255,.12);--dt2:rgba(255,255,255,.66);--dt3:rgba(255,255,255,.42);
+  --g7:#0E6B50;--g5:#16A34A;--mint:#5EE0B0;
   --display:"Paperlogy","Pretendard",sans-serif;--body:"Pretendard",-apple-system,"Apple SD Gothic Neo",sans-serif}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--paper);color:var(--ink)}
-body{font-family:var(--body);line-height:1.65;-webkit-font-smoothing:antialiased;word-break:keep-all;min-height:100vh;display:flex;flex-direction:column}
+html,body{margin:0;background:var(--paper);color:var(--t1)}
+body{font-family:var(--body);line-height:1.65;-webkit-font-smoothing:antialiased;word-break:keep-all}
 a{color:inherit}
-.wrap{width:100%;max-width:1080px;margin:0 auto;padding:0 40px}
-.top{padding:28px 0}
-.word{font-family:var(--display);font-weight:800;font-size:22px;letter-spacing:-.03em;text-decoration:none}
-.word span{color:var(--ink-3);font-size:15px;margin-left:6px;letter-spacing:0}
-main{flex:1}
-.hero{padding:clamp(56px,12vh,140px) 0 56px}
-.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(44px,7vw,96px);line-height:1.05;letter-spacing:-.045em;margin:0}
-.hero p{margin:22px 0 0;font-size:clamp(17px,1.6vw,20px);color:var(--ink-2);max-width:30em}
-.apps{padding:0 0 96px}
-.apps h2{font-size:14px;font-weight:700;letter-spacing:.08em;color:var(--ink-3);margin:0 0 16px}
-.app{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:24px;padding:28px 32px;background:var(--card);border-radius:24px;box-shadow:0 0 0 1px var(--line),0 24px 48px -32px rgba(27,26,22,.35)}
-.app img.ic{width:72px;height:72px;border-radius:18px;display:block}
-.app h3{font-family:var(--display);font-weight:800;font-size:30px;letter-spacing:-.03em;margin:0}
-.app p{margin:4px 0 0;color:var(--ink-2)}
-.app .go{display:inline-block;padding:14px 22px;border-radius:14px;background:var(--g7);color:#fff;font-weight:700;text-decoration:none;white-space:nowrap}
-.stores{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-.stores img{display:block;height:40px;width:auto}
-.foot{border-top:1px solid var(--line);padding:32px 0 40px;font-size:13.5px;color:var(--ink-2)}
-.links{display:flex;flex-wrap:wrap;gap:6px 20px;margin-bottom:18px}
-.links a{text-decoration:none}
-.biz{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0}
-.biz div{display:flex;gap:6px}
-.biz dt{color:var(--ink-3)}
-.biz dd{margin:0}
-.cr{margin:16px 0 0;color:var(--ink-3)}
-@media (max-width:720px){
-  .wrap{padding:0 20px}
-  .app{grid-template-columns:auto 1fr;padding:22px}
-  .app .go{grid-column:1/-1;text-align:center}
+.wrap{width:100%;max-width:1200px;margin:0 auto;padding-inline:48px}
+
+/* ── ① 첫 화면 — 먹색 한 판 · 「반복」 글자 띠가 뒤에서 흐르고 h1 이 그 위를 가른다 ── */
+.hero{position:relative;overflow:clip;background:var(--ink);color:#fff;min-height:min(100svh,920px);display:flex;flex-direction:column}
+.top{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;padding-block:28px}
+.word{font-family:var(--display);font-weight:800;font-size:24px;letter-spacing:-.03em;text-decoration:none}
+.word span{font-family:var(--body);font-weight:600;font-size:13px;letter-spacing:.14em;color:var(--dt3);margin-left:8px}
+.nav{display:flex;gap:8px}
+.nav a{padding:9px 16px;border-radius:999px;font-size:14px;font-weight:600;text-decoration:none;color:var(--dt2);box-shadow:inset 0 0 0 1px var(--dline)}
+.nav a:hover{color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4)}
+.loop{position:absolute;inset:0;z-index:0;display:flex;flex-direction:column;justify-content:center;gap:2px;pointer-events:none;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
+.loop p{margin:0;white-space:nowrap;font-family:var(--display);font-weight:800;font-size:clamp(28px,8.4vw,140px);line-height:1.08;letter-spacing:-.04em;
+  color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.075)}
+.loop p span{padding-right:.5em}
+.loop p:nth-child(2){-webkit-text-stroke-color:rgba(94,224,176,.16);transform:translateX(-30%)}
+.loop p:nth-child(3){transform:translateX(-12%)}
+.hero .body{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;justify-content:center;padding-block:40px 72px}
+.kick{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.16em;color:var(--dt3);margin:0 0 28px}
+.kick::before{content:"";width:28px;height:1px;background:var(--dt3)}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(34px,10.2vw,124px);line-height:1.04;letter-spacing:-.05em;margin:0}
+h1 .l2{display:block;color:var(--mint)}
+.lede{margin:30px 0 0;font-size:clamp(17px,1.6vw,21px);line-height:1.6;color:var(--dt2);max-width:26em}
+.lede b{color:#fff;font-weight:700}
+.scroll{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;padding-block:22px 30px;border-top:1px solid var(--dline);font-size:13px;color:var(--dt3)}
+.scroll a{text-decoration:none}
+
+/* ── ② 만드는 앱 — 채크 실제 화면이 주인공 ── */
+.sec{padding-top:clamp(80px,11vw,150px)}
+.head{display:flex;align-items:baseline;gap:18px;margin:0 0 36px}
+.head .no{font-size:13px;font-weight:700;letter-spacing:.16em;color:var(--t3)}
+.head h2{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(30px,3.4vw,44px);letter-spacing:-.04em}
+.app{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:var(--card);border-radius:32px;overflow:hidden;
+  box-shadow:0 0 0 1px var(--line),0 50px 90px -60px rgba(27,26,22,.45)}
+.app .info{display:flex;flex-direction:column;padding:48px}
+.app .id{display:flex;align-items:center;gap:16px}
+.app .id img{width:64px;height:64px;border-radius:16px;display:block}
+.app h3{margin:0;font-family:var(--display);font-weight:800;font-size:36px;letter-spacing:-.04em;line-height:1}
+.app .en{display:block;margin-top:6px;font-size:13px;font-weight:600;letter-spacing:.12em;color:var(--t3)}
+.app .what{margin:40px 0 0;font-family:var(--display);font-weight:800;font-size:clamp(28px,2.6vw,38px);line-height:1.18;letter-spacing:-.04em}
+.app .acts{margin-top:auto;padding-top:44px;display:flex;flex-direction:column;gap:18px}
+.go{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;padding:16px 24px;border-radius:14px;background:var(--g7);color:#fff;font-weight:700;font-size:16px;text-decoration:none;transition:transform .2s ease,background .2s ease}
+.go:hover{background:#0B5A43;transform:translateY(-2px)}
+.stores{display:flex;flex-wrap:wrap;gap:10px}
+.stores img{display:block;height:42px;width:auto}
+.shot{position:relative;background:#E9EEE8;padding:44px 0 0 44px;overflow:hidden}
+.shot .win{position:relative;height:560px;border-radius:14px 0 0 0;overflow:hidden;background:#FBFAF6;
+  box-shadow:0 0 0 1px rgba(27,26,22,.12),0 30px 60px -30px rgba(14,107,80,.45)}
+.shot .bar{display:flex;gap:6px;padding:12px 14px;background:#F1EEE6;border-bottom:1px solid rgba(27,26,22,.08)}
+.shot .bar i{width:10px;height:10px;border-radius:50%;background:rgba(27,26,22,.14)}
+.shot img{display:block;width:auto;height:auto;max-width:none;
+  /* 실제 화면 teacher-results.jpg(1280×900) — 왼쪽 메뉴(예시 강사 이름 칸)를 잘라 본문만 · 크기는 원본 그대로(늘리지 않음) */
+  margin-left:-250px}
+.shot .cap{position:absolute;left:44px;bottom:0;transform:translateY(0);font-size:12px;color:var(--t3)}
+
+/* ── ③ 문의 ── */
+.ask{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:24px;padding:40px 0 0;border-top:1px solid var(--line)}
+.mail{font-family:var(--display);font-weight:800;font-size:clamp(22px,5.6vw,60px);overflow-wrap:anywhere;letter-spacing:-.04em;line-height:1.1;text-decoration:none;
+  background:linear-gradient(currentColor,currentColor) 0 100%/0 3px no-repeat;transition:background-size .35s ease}
+.mail:hover{background-size:100% 3px}
+
+/* ── ④ 사업자 정보·약관 — 지금 라이브 글자 그대로 ── */
+.foot{margin-top:clamp(90px,11vw,150px);background:var(--ink);color:var(--dt2);font-size:13.5px;padding:56px 0 44px}
+.foot .row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px;padding-bottom:32px;border-bottom:1px solid var(--dline)}
+.foot .word{color:#fff}
+.links{display:flex;flex-wrap:wrap;gap:8px}
+.links a{padding:9px 15px;border-radius:999px;text-decoration:none;box-shadow:inset 0 0 0 1px var(--dline)}
+.links a b{color:#fff}
+.biz{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px 28px;margin:32px 0 0}
+.biz div{display:flex;flex-direction:column;gap:4px}
+.biz dt{font-size:12px;color:var(--dt3)}
+.biz dd{margin:0;color:#fff}
+.biz .wide{grid-column:span 2}
+.cr{margin:32px 0 0;color:var(--dt3)}
+
+/* ── 움직임 — 기본은 끝 상태(움직임 없는 브라우저·움직임 줄이기 = 그대로 다 보임) ── */
+@media (prefers-reduced-motion: no-preference){
+  .loop p{animation:drift 60s linear infinite}
+  .loop p:nth-child(2){animation-duration:80s;animation-direction:reverse}
+  .loop p:nth-child(3){animation-duration:70s}
+  @keyframes drift{from{translate:0 0}to{translate:-33.333% 0}}
+  .kick,h1 .l1,h1 .l2,.lede{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+  h1 .l1{animation-delay:.08s} h1 .l2{animation-delay:.2s} .lede{animation-delay:.36s}
+  @keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+  @supports (animation-timeline: view()){
+    .app{animation:lift linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+    .shot .win{animation:slide linear both;animation-timeline:view();animation-range:entry 10% cover 45%}
+    @keyframes lift{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:none}}
+    @keyframes slide{from{transform:translate(60px,40px)}to{transform:none}}
+  }
+}
+h1 .l1{display:block}
+
+@media (max-width:900px){
+  .app{grid-template-columns:minmax(0,1fr)}
+  .shot{padding:28px 0 0 28px}
+  .shot .win{height:380px}
+  .shot img{width:900px;margin-left:-176px}
+  .biz{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:600px){
+  .wrap{padding-inline:22px}
+  .nav a.app-link{display:none}
+  .app .info{padding:30px 26px}
+  .app .what{margin-top:28px}
+  .go{align-self:stretch;justify-content:center}
+  .biz{grid-template-columns:minmax(0,1fr)}
+  .biz .wide{grid-column:auto}
+  .scroll span:last-child{display:none}
 }
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="word" href="/">수수<span>SooSoo</span></a></div></header>
-<main class="wrap">
-  <section class="hero">
-    <h1>수수 SooSoo</h1>
-    <p>수수(SooSoo)는 학원 시험지 자동채점 서비스 채크(Chaeck)를 만듭니다.</p>
-  </section>
-  <section class="apps" aria-labelledby="apps-h">
-    <h2 id="apps-h">만드는 앱</h2>
+<header class="hero">
+  <div class="loop" aria-hidden="true">
+    <p><span>반복되는 일은 소프트웨어에게.</span><span>반복되는 일은 소프트웨어에게.</span><span>반복되는 일은 소프트웨어에게.</span></p>
+    <p><span>반복되는 일은 소프트웨어에게.</span><span>반복되는 일은 소프트웨어에게.</span><span>반복되는 일은 소프트웨어에게.</span></p>
+    <p><span>반복되는 일은 소프트웨어에게.</span><span>반복되는 일은 소프트웨어에게.</span><span>반복되는 일은 소프트웨어에게.</span></p>
+  </div>
+  <div class="wrap top">
+    <a class="word" href="/">수수<span>SooSoo</span></a>
+    <nav class="nav"><a class="app-link" href="/chaeck/">채크</a><a href="#ask">문의</a></nav>
+  </div>
+  <div class="wrap body">
+    <p class="kick">SooSoo</p>
+    <h1><span class="l1">반복되는 일은</span><span class="l2">소프트웨어에게.</span></h1>
+    <p class="lede">지금은 <b>학원 시험지 자동채점 서비스 채크</b>를 만듭니다.</p>
+  </div>
+  <div class="wrap scroll"><span>수수 SooSoo</span><span><a href="#apps">만드는 앱 ↓</a></span></div>
+</header>
+
+<main>
+  <section class="sec wrap" id="apps" aria-labelledby="apps-h">
+    <div class="head"><span class="no">01</span><h2 id="apps-h">만드는 앱</h2></div>
     <article class="app">
-      <img class="ic" src="/chaeck/img/icon.webp" alt="">
-      <div>
-        <h3>채크</h3>
-        <p>학원 시험지 자동채점</p>
-        <div class="stores"><a href="https://apps.apple.com/kr/app/id6788668772"><img src="/assets/badges/app-store-ko.svg" alt="App Store에서 다운로드" width="130" height="40"></a><a href="https://play.google.com/store/apps/details?id=com.chaeck.app"><img src="/assets/badges/google-play-ko.png" alt="Google Play에서 다운로드" width="135" height="40"></a></div>
+      <div class="info">
+        <div class="id">
+          <img src="/chaeck/img/icon.webp" alt="">
+          <h3>채크</h3>
+        </div>
+        <p class="what">학원 시험지<br>자동채점</p>
+        <div class="acts">
+          <a class="go" href="/chaeck/">채크 홈페이지 →</a>
+          <div class="stores"><a href="https://apps.apple.com/kr/app/id6788668772"><img src="/assets/badges/app-store-ko.svg" alt="App Store에서 다운로드" width="137" height="42"></a><a href="https://play.google.com/store/apps/details?id=com.chaeck.app"><img src="/assets/badges/google-play-ko.png" alt="Google Play에서 다운로드" width="142" height="42"></a></div>
+        </div>
       </div>
-      <a class="go" href="/chaeck/">채크 홈페이지 →</a>
+      <div class="shot" aria-hidden="true">
+        <div class="win"><div class="bar"><i></i><i></i><i></i></div><img src="/chaeck/img/teacher-results.jpg" alt="" width="1280" height="900"></div>
+      </div>
     </article>
   </section>
+
+  <section class="sec wrap" id="ask" aria-labelledby="ask-h">
+    <div class="head"><span class="no">02</span><h2 id="ask-h">문의</h2></div>
+    <div class="ask">
+      <a class="mail" href="mailto:soosoo.labs@gmail.com">soosoo.labs@gmail.com</a>
+    </div>
+  </section>
 </main>
+
 <footer class="foot"><div class="wrap">
-  <nav class="links">
-    <a href="https://chaeck.soosoo.kr/terms">채크 이용약관</a>
-    <a href="https://chaeck.soosoo.kr/privacy"><b>채크 개인정보처리방침</b></a>
-    <a href="mailto:soosoo.labs@gmail.com">문의 soosoo.labs@gmail.com</a>
-  </nav>
+  <div class="row">
+    <a class="word" href="/">수수<span>SooSoo</span></a>
+    <nav class="links">
+      <a href="https://chaeck.soosoo.kr/terms">채크 이용약관</a>
+      <a href="https://chaeck.soosoo.kr/privacy"><b>채크 개인정보처리방침</b></a>
+      <a href="mailto:soosoo.labs@gmail.com">문의 soosoo.labs@gmail.com</a>
+    </nav>
+  </div>
   <dl class="biz">
     <div><dt>상호</dt><dd>수수</dd></div>
     <div><dt>대표자</dt><dd>이상훈</dd></div>
     <div><dt>사업자등록번호</dt><dd>725-61-00925</dd></div>
     <div><dt>통신판매업 신고번호</dt><dd>제2026-경기안산-2007호</dd></div>
-    <div><dt>사업장 주소</dt><dd>경기도 안산시 상록구 이호로4길 14, 503호(본오동)</dd></div>
+    <div class="wide"><dt>사업장 주소</dt><dd>경기도 안산시 상록구 이호로4길 14, 503호(본오동)</dd></div>
     <div><dt>대표전화</dt><dd>010-9821-2506</dd></div>
     <div><dt>문의</dt><dd>soosoo.labs@gmail.com</dd></div>
   </dl>
