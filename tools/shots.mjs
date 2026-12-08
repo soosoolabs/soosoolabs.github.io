@@ -70,6 +70,21 @@ try {
         return out;
       });
       if (wide.length) { widthFail.push(`${p} @${label}: ${wide.join(" · ")}`); }
+      // 스크롤 연동 페이드(animation-timeline: view()) — 화면 안에 다 들어온 요소는 다 보여야 한다(12/08 폰 제보 「안뜸」 · /chaeck/ 하지 않는 것)
+      //   이름 붙은 타임라인(--hs·--duo 고정 무대 스크러빙)은 일부러 반쯤 보이는 장면이라 뺀다 · 화면보다 큰 요소는 위를 맞춘다
+      const faded = await page.evaluate(async () => {
+        const out = [], els = [...document.querySelectorAll("body *")].filter((e) => /view\(/.test(getComputedStyle(e).animationTimeline || ""));
+        for (const e of els) {
+          const r = e.getBoundingClientRect();
+          window.scrollBy({ top: r.height <= innerHeight ? r.bottom - innerHeight + 2 : r.top, behavior: "instant" });
+          await new Promise((ok) => setTimeout(ok, 220));
+          const o = +getComputedStyle(e).opacity;
+          if (o < 0.97) out.push(`${e.tagName.toLowerCase()}${e.className && typeof e.className === "string" ? "." + e.className.trim().split(/\s+/)[0] : ""} 불투명도 ${o.toFixed(2)}`);
+        }
+        window.scrollTo({ top: 0, behavior: "instant" });
+        return out;
+      });
+      if (faded.length) widthFail.push(`${p} @${label}: 화면 안인데 흐림 — ${faded.slice(0, 4).join(" · ")}`);
       const file = join(OUT, `${p.replace(/\//g, "_").replace(/^_|_$/g, "") || "home"}-${label}.png`);
       // scroll-linked fades (animation-timeline: view()) sit at opacity 0 while off-screen; a fullPage capture is taken at scroll 0,
       // so blocks below the fold came out blank (12/08 home card). Capture in reduced-motion = every block in its end state.
@@ -80,8 +95,8 @@ try {
     }
   }
 } finally { await browser.close(); server.close(); }
-if (widthFail.length) { console.log(`❌ 가로 넘침 ${widthFail.length}건:`); widthFail.forEach((w) => console.log("   - " + w)); }
-else console.log("✅ 가로 넘침 0건(375·1280 · 가로 스크롤 상자 안은 뺌)");
+if (widthFail.length) { console.log(`❌ 화면 검사 ${widthFail.length}건(가로 넘침 · 화면 안인데 흐림):`); widthFail.forEach((w) => console.log("   - " + w)); }
+else console.log("✅ 가로 넘침 0건(375·1280 · 가로 스크롤 상자 안은 뺌) · 스크롤 연동 페이드 = 화면 안이면 다 보임");
 if (ext.length) { console.log(`❌ 외부 호스트 요청 ${ext.length}건:`); ext.forEach((u) => console.log("   - " + u)); process.exit(1); }
 console.log("✅ 외부 호스트 요청 0건(네트워크 탭 기준)");
 if (widthFail.length) process.exit(1);
