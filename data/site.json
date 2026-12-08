@@ -65,7 +65,7 @@
         { "@type": "Organization", "@id": "https://soosoo.kr/#org", "name": "수수", "alternateName": "SooSoo", "url": "https://soosoo.kr/", "email": "soosoo.labs@gmail.com" },
         { "@type": "SoftwareApplication", "@id": "https://soosoo.kr/#chaeck", "name": "채크", "alternateName": "Chaeck",
           "applicationCategory": "EducationalApplication", "operatingSystem": "Web, Android, iOS",
-          "availableOnDevice": "선생님: PC 웹(시험지 올리기·채점 확인) · 학생·학부모: 안드로이드·아이폰 앱",
+          "availableOnDevice": "선생님: PC 웹(시험지 올리기·채점 확인) · 학생·학부모: 웹 · 안드로이드·아이폰 앱",
           "url": "https://chaeck.soosoo.kr/",
           "sameAs": ["https://soosoo.kr/chaeck/", "https://play.google.com/store/apps/details?id=com.chaeck.app", "https://apps.apple.com/kr/app/id6788668772"],
           "publisher": { "@id": "https://soosoo.kr/#org" } }
