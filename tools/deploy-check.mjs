@@ -68,6 +68,19 @@ for (const [from, to] of Object.entries(site.urls.redirects)) {
     else { say("❌", `${u} — 외부 스크립트 ${[...new Set(ext)].join(",")} 가 실행될 수 있다(CSP 가 안 막음)`); exit = 1; }
   }
 }
+// 4-2) 보안 헤더(2026-12-09 사장님 「보안도 체크되는지」·「HSTS 켜」) — deploy/_headers 가 실물에 그대로 붙었나 · 하나라도 빠지거나 값이 다르면 ❌
+//    HSTS 는 하위 도메인 제외(chaeck.soosoo.kr 등은 각자) · preload 없음 — 한 번 켜면 브라우저가 max-age 동안 기억해 되돌리기 어렵다
+{
+  const want = {}, raw = readFileSync(join(ROOT, "deploy/_headers"), "utf8");
+  for (const m of raw.matchAll(/^\s+([A-Za-z-]+):\s*(.+?)\s*$/gm)) want[m[1].toLowerCase()] = m[2];
+  for (const u of [...site.urls.check, `https://${site.domain}/chaeck/pricing/`]) {
+    const res = await fetch(u, { method: "HEAD", signal: AbortSignal.timeout(15000) }).catch((e) => ({ err: e.message }));
+    if (res.err || !res.headers) { say("⬜", `${u} — 보안 헤더 확인 못 함 (${res.err})`); exit = exit || 2; continue; }
+    const bad = Object.entries(want).filter(([k, v]) => res.headers.get(k) !== v).map(([k]) => k);
+    if (!bad.length) say("✅", `${u} — 보안 헤더 ${Object.keys(want).length}개 그대로(HSTS 포함)`);
+    else { say("❌", `${u} — 보안 헤더 빠짐·다름: ${bad.join(", ")}`); exit = 1; }
+  }
+}
 // 5) 검색 로봇 방화벽 차단(IL-050 Q2 · 2026-12-08) — robots.txt(3번)는 열려 있어도 Cloudflare 방화벽이 403 으로 막을 수 있다
 //    (10/4~10/30 Googlebot 403 사고). 최근 7일 방화벽 이벤트 중 **검색 회사 소속망**(Google 15169 · Microsoft 8075 · NAVER Cloud 23576)
 //    + 검색 로봇 이름인 것만 ❌. 이름만 사칭한 요청은 소속망이 달라 빠진다.
