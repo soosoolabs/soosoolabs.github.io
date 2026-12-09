@@ -95,4 +95,27 @@ for (const [from, to] of Object.entries(site.urls.redirects)) {
     else { say("❌", `방화벽 — 최근 7일 검색 로봇 차단 ${bad.length}건 (예: ${bad[0].datetime} ${bad[0].userAgent.match(SEARCH)[0]} ${bad[0].clientRequestPath})${note} — Cloudflare 보안 이벤트에서 규칙 확인`); exit = 1; }
   } catch (e) { say("⬜", `방화벽 — 검색 로봇 차단 확인 못 함 (${e.message})`); exit = exit || 2; }
 }
+// 6) AI 검색 로봇 방화벽 차단(ML-088 g4 · 2026-12-09) — 3번은 robots.txt 에서 「열림」만 본다 → 방화벽 403 은 여기서
+//    이름으로만 센다(소속망·공개 IP 목록으로 사칭을 거르지 않음) → 차단이 있으면 ❌ 가 아니라 ⚠️(사칭일 수도 있음 · 보안 이벤트에서 IP 확인)
+//    ⚠️ 한계: Cloudflare 「AI 봇 제어」로 막힌 것은 보안 이벤트에 안 남는다 → 0건이어도 「열림」이 아니라 「보안 이벤트에 남는 차단 0건」
+//    · 최종 확인 = 대시보드 AI 봇 화면 · 학습 로봇(GPTBot·ClaudeBot·CCBot)은 막는 게 맞아서 세지 않는다
+{
+  const AI = /OAI-SearchBot|ChatGPT-User|Claude-SearchBot|Claude-User|PerplexityBot|Perplexity-User/i;
+  try {
+    const cfg = readFileSync(join(process.env.HOME || "", ".config/.wrangler/config/default.toml"), "utf8");
+    const tok = (cfg.match(/oauth_token\s*=\s*"([^"]+)"/) || [])[1];
+    if (!tok) throw new Error("wrangler 로그인 토큰 없음");
+    const api = async (path, body) => (await fetch("https://api.cloudflare.com/client/v4/" + path, { method: body ? "POST" : "GET", headers: { authorization: `Bearer ${tok}`, "content-type": "application/json" }, body, signal: AbortSignal.timeout(20000) })).json();
+    const zone = (await api(`zones?name=${site.domain}`)).result?.[0]?.id;
+    if (!zone) throw new Error("zone 조회 실패");
+    const end = new Date(), start = new Date(end - 7 * 864e5);
+    const names = ["OAI-SearchBot", "ChatGPT-User", "Claude-SearchBot", "Claude-User", "PerplexityBot", "Perplexity-User"];
+    const q = `query($z:String!,$s:Time!,$e:Time!){viewer{zones(filter:{zoneTag:$z}){firewallEventsAdaptive(limit:1000,filter:{datetime_geq:$s,datetime_lt:$e,OR:[${names.map((n) => `{userAgent_like:"%${n}%"}`).join(",")}]},orderBy:[datetime_DESC]){datetime action userAgent clientRequestPath clientIP clientASNDescription}}}}`;
+    const r = await api("graphql", JSON.stringify({ query: q, variables: { z: zone, s: start.toISOString(), e: end.toISOString() } }));
+    if (r.errors?.length || !r.data) throw new Error(r.errors?.[0]?.message?.slice(0, 80) || "조회 실패");
+    const bad = r.data.viewer.zones[0].firewallEventsAdaptive.filter((e) => /block|challenge/i.test(e.action) && AI.test(e.userAgent || ""));
+    if (!bad.length) say("✅", `방화벽 — 최근 7일 AI 검색 로봇(OpenAI·Anthropic·Perplexity 검색·사용자 요청) 보안 이벤트에 남는 차단 0건 (AI 봇 제어 차단은 여기 안 보임 → 대시보드 AI 봇 화면)`);
+    else { say("⚠️", `방화벽 — 최근 7일 AI 검색 로봇 이름의 차단 ${bad.length}건 (예: ${bad[0].datetime} ${bad[0].userAgent.match(AI)[0]} ${bad[0].clientRequestPath}) · 보낸 망: ${[...new Set(bad.map((e) => e.clientASNDescription || "?"))].join(", ")} — 이름만 보고 셈(가정·통신사 망이면 사칭 → 막힌 게 맞음 · 회사 서버 망이면 규칙 확인) `); }
+  } catch (e) { say("⬜", `방화벽 — AI 검색 로봇 차단 확인 못 함 (${e.message})`); exit = exit || 2; }
+}
 process.exit(exit);

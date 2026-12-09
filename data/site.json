@@ -62,7 +62,8 @@
     "structured_data": {
       "pages": ["/", "/chaeck/"],
       "graph": [
-        { "@type": "Organization", "@id": "https://soosoo.kr/#org", "name": "수수", "alternateName": "SooSoo", "url": "https://soosoo.kr/", "email": "soosoo.labs@gmail.com" },
+        { "@type": "Organization", "@id": "https://soosoo.kr/#org", "name": "수수", "alternateName": "SooSoo", "url": "https://soosoo.kr/", "email": "soosoo.labs@gmail.com",
+          "sameAs": ["https://blog.naver.com/soosoolabs", "https://chaeck-soosoo.blogspot.com/", "https://www.instagram.com/soosoolabs/"] },
         { "@type": "SoftwareApplication", "@id": "https://soosoo.kr/#chaeck", "name": "채크", "alternateName": "Chaeck",
           "applicationCategory": "EducationalApplication", "operatingSystem": "Web, Android, iOS",
           "availableOnDevice": "선생님: PC 웹(시험지 올리기·채점 확인) · 학생·학부모: 웹 · 안드로이드·아이폰 앱",
@@ -71,7 +72,7 @@
           "publisher": { "@id": "https://soosoo.kr/#org" } }
       ]
     },
-    "_structured_data": "구조화 데이터(schema.org JSON-LD) — 검색엔진·AI 검색이 「이름 = 채크(Chaeck) · 강사는 PC 웹, 학생·학부모는 폰 앱 · 만든 곳 = 수수」를 기계로 읽게 한다. 2026-10-31 구글 AI 개요가 「채크(Chek) … 모바일 앱 서비스」로 잘못 요약한 것을 보고 넣음(사장님 「셋팅 잘못한 거 아니야」). build 가 pages 머리에 넣고 검수기 J 가 확인한다(디자인 교체에도 안 빠진다). 값은 사실표(marketing-lab facts/chaeck.md)·페이지에 이미 공개된 것만 · 가격(offers)은 넣지 않는다(「무료」 표현 금지 · 결제 닫힘). 데이터 블록이라 실행되지 않아 CSP script-src 'self' 와 부딪히지 않는다",
+    "_structured_data": "구조화 데이터(schema.org JSON-LD) — 검색엔진·AI 검색이 「이름 = 채크(Chaeck) · 강사는 PC 웹, 학생·학부모는 폰 앱 · 만든 곳 = 수수」를 기계로 읽게 한다. 2026-10-31 구글 AI 개요가 「채크(Chek) … 모바일 앱 서비스」로 잘못 요약한 것을 보고 넣음(사장님 「셋팅 잘못한 거 아니야」). build 가 pages 머리에 넣고 검수기 J 가 확인한다(디자인 교체에도 안 빠진다). 값은 사실표(marketing-lab facts/chaeck.md)·페이지에 이미 공개된 것만(예외: Organization sameAs = 우리가 운영하는 공개 채널 주소 — 2026-12-09 ML-088 g3 · 넣기 전 세 주소 200 응답·채크 이름 확인 · 채널이 바뀌면 여기부터) · 가격(offers)은 넣지 않는다(「무료」 표현 금지 · 결제 닫힘). 데이터 블록이라 실행되지 않아 CSP script-src 'self' 와 부딪히지 않는다",
     "description_skip": [],
     "_description_skip": "meta description 이 없어도 되는 페이지(지금 없음 — 하루한톨 문서 3장이 있던 자리 · 2026-10-30 삭제)"
   },
